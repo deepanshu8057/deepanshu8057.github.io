@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoSpeak · Synced Caption Studio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Inter', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #0b1a2a, #03070e);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #e3f0ff;
+    }
+
+    /* Box radius 0 */
+    .app {
+      max-width: 1050px;
+      width: 100%;
+      background: rgba(2, 12, 24, 0.9);
+      border-radius: 0;
+      box-shadow: 0 0 10px rgba(0, 180, 255, 0.25);
+      padding: 28px 32px;
+      border: 1px solid rgba(0, 180, 255, 0.2);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, #a6e0ff, #3f9eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h1 i {
+      color: #3f9eff;
+    }
+
+    .subhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #7a9fc7;
+      font-size: 13px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(0, 160, 255, 0.25);
+      padding-bottom: 12px;
+    }
+
+    .tag {
+      background: rgba(0, 120, 255, 0.15);
+      padding: 5px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(0, 180, 255, 0.5);
+      color: #99d0ff;
+      font-size: 12px;
+      box-shadow: 0 0 10px rgba(0, 150, 255, 0.2);
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #9bb9dd;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+
+    .counter {
+      background: rgba(0, 80, 150, 0.3);
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+      box-shadow: 0 0 10px rgba(0, 120, 255, 0.15);
+    }
+
+    #textInput {
+      width: 100%;
+      background: #05111f;
+      border: 1px solid #164466;
+      border-radius: 0;
+      padding: 14px 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e6f0ff;
+      resize: vertical;
+      min-height: 150px;
+      max-height: 280px;
+      outline: none;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
+      font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', sans-serif;
+      white-space: pre-wrap;
+    }
+
+    #textInput:focus {
+      border-color: #2f8eff;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 150, 255, 0.5);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .card {
+      background: rgba(4, 18, 34, 0.8);
+      border: 1px solid #1a405e;
+      border-radius: 0;
+      padding: 10px 14px;
+      box-shadow: 0 0 10px rgba(0, 80, 160, 0.15);
+    }
+
+    .card label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #7eb0df;
+      margin-bottom: 6px;
+    }
+
+    .card label i {
+      color: #3f9eff;
+    }
+
+    select,
+    input[type=range] {
+      width: 100%;
+      background: #0a1e30;
+      border: 1px solid #244f72;
+      border-radius: 30px;
+      padding: 7px 12px;
+      color: #d7ecff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input[type=range] {
+      height: 6px;
+      padding: 0;
+      background: #10324e;
+      box-shadow: 0 0 10px rgba(0, 120, 255, 0.2);
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #3f9eff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #0077ff;
+      border: 2px solid #a0d0ff;
+      cursor: pointer;
+    }
+
+    .rv {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 11px;
+      color: #c0dbff;
+      background: #0a1e2f;
+      padding: 2px 7px;
+      border-radius: 20px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin: 16px 0 8px;
+    }
+
+    .btn {
+      background: linear-gradient(145deg, #0b1b2f, #0b2035);
+      border: none;
+      border-radius: 36px;
+      /* 30-40 px */
+      padding: 13px 28px;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #d0e7ff;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      flex: 1;
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #0e3a64, #083c6e);
+      border: 1px solid #2f8eff;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(0, 100, 255, 0.5);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(145deg, #14508a, #0b4179);
+      box-shadow: 0 0 10px rgba(47, 142, 255, 0.8);
+    }
+
+    .btn-secondary {
+      background: #0a1a2c;
+      border: 1px solid #29668f;
+    }
+
+    .btn-secondary:hover {
+      background: #112b40;
+      border-color: #3f9eff;
+      box-shadow: 0 0 10px rgba(63, 158, 255, 0.5);
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .status {
+      font-size: 13px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      background: #061a28;
+      border-radius: 0;
+      border-left: 4px solid #3f9eff;
+      color: #aac9ef;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 10px rgba(0, 100, 255, 0.15);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #6c8ba8;
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    /* ========== 16:9 CAPTION STAGE ========== */
+    #stage {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #stage.active {
+      display: flex;
+    }
+
+    #canvas {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      aspect-ratio: 16/9;
+      background:#000;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 100, 255, 0.2);
+    }
+
+    #viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    }
+
+    #content {
+      width: 88%;
+      text-align: left;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      position: relative;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', sans-serif;
+      color: #7a9cc0;
+      font-size: 25px;
+      line-height: 1.8;
+      font-weight: 550;
+      letter-spacing: 0.1px;
+      padding: 6px 0;
+    }
+
+    /* Word highlight — radius 0, minimal shadow */
+    .w {
+      display: inline;
+      font-size: 25px;
+      line-height: inherit;
+      font-weight: inherit;
+      color: #7a9cc0;
+      padding: 1px 3px;
+      margin: 0;
+      border-radius: 0;
+      transition: color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+      font-family: inherit;
+      opacity: 1;
+    }
+
+    .w.active {
+      color: #ffffff;
+      background: #0a84ff;
+      box-shadow: 0 0 10px rgba(10, 132, 255, 0.7);
+    }
+
+    .w.spoken {
+      color: #ffffff;
+      opacity: 1;
+    }
+
+    .w.upcoming {
+      color: #7a9cc0;
+      opacity: 1;
+    }
+
+    #topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+      z-index: 10;
+    }
+
+    .rec-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #6bc0ff;
+      font-weight: 600;
+    }
+
+    .rec-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ff3b3b;
+      box-shadow: 0 0 10px #ff3b3b;
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.15;
+      }
+    }
+
+    #exitBtn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 80, 80, 0.4);
+      color: #ff8a8a;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      box-shadow: 0 0 10px rgba(255, 50, 50, 0.2);
+    }
+
+    #exitBtn:hover {
+      background: rgba(255, 80, 80, 0.2);
+      color: #fff;
+    }
+
+    #bottombar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 12px 22px;
+      text-align: center;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+      z-index: 10;
+      color: #3f6c94;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+    <h1><i class="fas fa-microphone-alt"></i> NeoSpeak</h1>
+    <div class="subhead">
+      <span><i class="fas fa-language" style="color:#3f9eff;"></i> Hindi + English · Perfect Sync</span>
+      <span class="tag"><i class="fas fa-infinity"></i> Unlimited words</span>
+    </div>
+
+    <div class="label-row">
+      <span><i class="fas fa-pen-fancy"></i> Script — paste karein (format preserved)</span>
+      <span class="counter" id="counter">0 words</span>
+    </div>
+    <textarea id="textInput"
+      placeholder="Yahan apna formatted text paste karein...&#10;&#10;Heading&#10;• Bullet 1&#10;• Bullet 2&#10;&#10;New paragraph."></textarea>
+
+    <div class="controls">
+      <div class="card">
+        <label><i class="fas fa-globe"></i> Language</label>
+        <select id="langSel">
+          <option value="auto">Auto-detect</option>
+          <option value="hi-IN">हिंदी (Hindi)</option>
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="en-IN">English (India)</option>
+        </select>
+      </div>
+      <div class="card">
+        <label><i class="fas fa-voice-over"></i> Voice</label>
+        <select id="voiceSel"></select>
+      </div>
+      <div class="card">
+        <label><i class="fas fa-tachometer-alt"></i> Rate <span class="rv" id="rateVal">0.95</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.05" value="0.95">
+      </div>
+      <div class="card">
+        <label><i class="fas fa-chart-line"></i> Pitch <span class="rv" id="pitchVal">1.0</span></label>
+        <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="speakBtn" disabled><i class="fas fa-play"></i> Speak & Show Captions</button>
+      <button class="btn btn-secondary" id="stopBtn" disabled><i class="fas fa-stop"></i> Stop</button>
+    </div>
+
+    <div class="status" id="status">
+      <i class="fas fa-info-circle"></i>
+      <span id="statusText">Ready. Text paste karein, phir Speak dabayein.</span>
+    </div>
+    <div class="hint">
+      <i class="fas fa-lightbulb"></i> Highlight ab har word pe sync rahega — chahe text kitna bhi lamba ho.
+    </div>
+  </div>
+
+  <div id="stage">
+    <div id="canvas">
+      <div id="topbar">
+        <div class="rec-info"><span class="rec-dot"></span> CAPTION MODE · 16:9</div>
+        <button id="exitBtn"><i class="fas fa-times"></i> Exit</button>
+      </div>
+      <div id="viewport">
+        <div id="content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const textInput = document.getElementById('textInput');
+      const counter = document.getElementById('counter');
+      const langSel = document.getElementById('langSel');
+      const voiceSel = document.getElementById('voiceSel');
+      const rateInput = document.getElementById('rate');
+      const pitchInput = document.getElementById('pitch');
+      const rateVal = document.getElementById('rateVal');
+      const pitchVal = document.getElementById('pitchVal');
+      const speakBtn = document.getElementById('speakBtn');
+      const stopBtn = document.getElementById('stopBtn');
+      const statusText = document.getElementById('statusText');
+
+      const stage = document.getElementById('stage');
+      const viewport = document.getElementById('viewport');
+      const content = document.getElementById('content');
+      const exitBtn = document.getElementById('exitBtn');
+
+      const synth = window.speechSynthesis;
+
+      // ---------- STATE ----------
+      let allVoices = [];
+      let filteredVoices = [];
+      let wordSpans = [];
+      let activeIndex = -1;
+      let speaking = false;
+      let sessionId = 0;
+      let chunkQueue = [];
+      let fallbackTimer = null;
+      let chunkTimer = null;
+      let chunkBoundaryFired = false;
+      let lastBoundaryGlobal = -1;
+
+      // ---------- UTILS ----------
+      function setStatus(msg, icon) {
+        statusText.innerHTML = '<i class="fas fa-' + (icon || 'info-circle') + '"></i> ' + msg;
+      }
+      function countWords(s) {
+        s = s.trim();
+        return s === '' ? 0 : s.split(/\s+/).length;
+      }
+      function updateCounter() {
+        const n = countWords(textInput.value);
+        counter.textContent = n.toLocaleString() + ' words';
+        speakBtn.disabled = (n === 0) || speaking;
+      }
+      function isDevanagari(str) {
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          if (c >= 0x0900 && c <= 0x097F) return true;
+        }
+        return false;
+      }
+      function autoDetectLang() {
+        return isDevanagari(textInput.value) ? 'hi-IN' : 'en-US';
+      }
+
+      // ---------- VOICES ----------
+      function loadVoices() {
+        allVoices = synth.getVoices();
+        populateVoices();
+      }
+
+      function populateVoices() {
+        const lang = langSel.value === 'auto' ? autoDetectLang() : langSel.value;
+        const langPrefix = lang.split('-')[0].toLowerCase();
+
+        filteredVoices = allVoices.filter(function (v) {
+          return v.lang.toLowerCase().replace('_', '-').startsWith(langPrefix);
+        });
+
+        filteredVoices.sort(function (a, b) {
+          const aExact = a.lang.toLowerCase() === lang.toLowerCase() ? 1 : 0;
+          const bExact = b.lang.toLowerCase() === lang.toLowerCase() ? 1 : 0;
+          if (aExact !== bExact) return bExact - aExact;
+          const aNat = /natural|neural|premium|enhanced/i.test(a.name) ? 1 : 0;
+          const bNat = /natural|neural|premium|enhanced/i.test(b.name) ? 1 : 0;
+          if (aNat !== bNat) return bNat - aNat;
+          return a.name.localeCompare(b.name);
+        });
+
+        voiceSel.innerHTML = '';
+        if (!filteredVoices.length) {
+          voiceSel.innerHTML = '<option>No voices for this language</option>';
+          return;
+        }
+        filteredVoices.forEach(function (v, i) {
+          const o = document.createElement('option');
+          o.value = i;
+          o.textContent = v.name + ' (' + v.lang + ')';
+          if (i === 0) o.selected = true;
+          voiceSel.appendChild(o);
+        });
+
+        if (langPrefix === 'hi' && filteredVoices.every(function (v) { return !v.lang.toLowerCase().startsWith('hi'); })) {
+          setStatus('⚠️ Hindi voice nahi mili. Windows Settings → Time & Language → Language → Hindi + Text-to-speech install karein.', 'exclamation-triangle');
+        }
+      }
+
+      function getSelectedVoice() {
+        if (!filteredVoices.length) return null;
+        const idx = parseInt(voiceSel.value, 10);
+        if (isNaN(idx)) return null;
+        return filteredVoices[idx] || null;
+      }
+      function getLangForSpeech() {
+        return langSel.value === 'auto' ? autoDetectLang() : langSel.value;
+      }
+
+      // ---------- BUILD CAPTION ----------
+      function buildCaption(text) {
+        content.innerHTML = '';
+        wordSpans = [];
+        activeIndex = -1;
+
+        content.style.transition = 'none';
+        content.style.transform = 'translateY(0)';
+        void content.offsetHeight;
+        content.style.transition = 'transform 0.4s cubic-bezier(0.22,1,0.36,1)';
+
+        let i = 0;
+        const len = text.length;
+        while (i < len) {
+          const ch = text[i];
+          if (/\s/.test(ch)) {
+            let j = i;
+            while (j < len && /\s/.test(text[j])) j++;
+            content.appendChild(document.createTextNode(text.slice(i, j)));
+            i = j;
+          } else {
+            let j = i;
+            while (j < len && !/\s/.test(text[j])) j++;
+            const sp = document.createElement('span');
+            sp.className = 'w upcoming';
+            sp.textContent = text.slice(i, j);
+            content.appendChild(sp);
+            wordSpans.push(sp);
+            i = j;
+          }
+        }
+      }
+
+      // ---------- SCROLL & HIGHLIGHT ----------
+      function centerWord(index, instant) {
+        if (index < 0 || index >= wordSpans.length) return;
+        const span = wordSpans[index];
+        if (!span) return;
+        const vpRect = viewport.getBoundingClientRect();
+        const spRect = span.getBoundingClientRect();
+        const vpCenter = vpRect.top + vpRect.height / 2;
+        const spCenter = spRect.top + spRect.height / 2;
+        const delta = spCenter - vpCenter;
+
+        if (instant) {
+          content.style.transition = 'none';
+        } else {
+          content.style.transition = 'transform 0.4s cubic-bezier(0.22,1,0.36,1)';
+        }
+
+        const tr = content.style.transform;
+        let curY = 0;
+        if (tr && tr !== 'none') {
+          const mm = tr.match(/translateY\(([-\d.]+)px\)/);
+          if (mm) curY = parseFloat(mm[1]);
+        }
+        content.style.transform = 'translateY(' + (curY - delta) + 'px)';
+
+        if (instant) {
+          void content.offsetHeight;
+          content.style.transition = 'transform 0.4s cubic-bezier(0.22,1,0.36,1)';
+        }
+      }
+
+      function highlight(index) {
+        if (index === activeIndex) return;
+        if (index < 0 || index >= wordSpans.length) return;
+
+        wordSpans.forEach(function (sp, i) {
+          sp.classList.remove('active');
+          if (i < index) { sp.classList.remove('upcoming'); sp.classList.add('spoken'); }
+          else if (i > index) { sp.classList.remove('spoken'); sp.classList.add('upcoming'); }
+        });
+
+        const sp = wordSpans[index];
+        sp.classList.remove('upcoming', 'spoken');
+        sp.classList.add('active');
+        activeIndex = index;
+        requestAnimationFrame(function () { centerWord(index, false); });
+      }
+
+      // ---------- STOP ----------
+      function clearAllTimers() {
+        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+        if (chunkTimer) { clearTimeout(chunkTimer); chunkTimer = null; }
+      }
+
+      function stopAll(msg) {
+        sessionId++;
+        speaking = false;
+        clearAllTimers();
+        if (synth.speaking || synth.paused) {
+          try { synth.cancel(); } catch (e) { }
+        }
+        chunkQueue = [];
+        activeIndex = -1;
+        lastBoundaryGlobal = -1;
+        stage.classList.remove('active');
+        setTimeout(function () {
+          if (!stage.classList.contains('active')) {
+            content.innerHTML = '';
+            wordSpans = [];
+          }
+        }, 80);
+        speakBtn.disabled = countWords(textInput.value) === 0;
+        stopBtn.disabled = true;
+        if (msg !== false) setStatus(msg || 'Stopped.', 'stop-circle');
+      }
+
+      // ---------- CHUNKING ----------
+      function makeChunks(text, maxWordsPerChunk) {
+        maxWordsPerChunk = maxWordsPerChunk || 120;   // smaller chunks = better boundary accuracy
+        const chunks = [];
+        const re = /\S+/g;
+        let m;
+        let lastCut = 0;
+        let wordIndex = 0;
+        let chunkStartWordIdx = 0;
+        let currentChunkWords = 0;
+
+        while ((m = re.exec(text)) !== null) {
+          wordIndex++;
+          currentChunkWords++;
+          if (currentChunkWords >= maxWordsPerChunk) {
+            const cutEnd = m.index + m[0].length;
+            chunks.push({
+              text: text.slice(lastCut, cutEnd),
+              startWordIdx: chunkStartWordIdx,
+              wordCount: currentChunkWords
+            });
+            lastCut = cutEnd;
+            chunkStartWordIdx = wordIndex;
+            currentChunkWords = 0;
+          }
+        }
+        if (lastCut < text.length) {
+          chunks.push({
+            text: text.slice(lastCut),
+            startWordIdx: chunkStartWordIdx,
+            wordCount: currentChunkWords || (wordIndex - chunkStartWordIdx)
+          });
+        }
+        return chunks;
+      }
+
+      // ---------- FALLBACK (Re-syncable) ----------
+      // Fallback timer tracks its OWN local index, and can be RESET to any word on boundary event.
+      // This is the KEY FIX: when a boundary arrives, we cancel fallback, jump to the correct word,
+      // then restart fallback from the NEXT word. So fallback never drifts ahead or behind.
+      let fallbackState = null;
+
+      function stopFallback() {
+        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+        fallbackState = null;
+      }
+
+      function startFallbackFrom(globalIdx, msPerWord, mySession) {
+        stopFallback();
+        fallbackState = { nextGlobal: globalIdx, msPerWord: msPerWord, session: mySession };
+
+        function tick() {
+          if (!speaking || mySession !== sessionId) { stopFallback(); return; }
+          if (!fallbackState) return;
+          const g = fallbackState.nextGlobal;
+          if (g >= wordSpans.length) { stopFallback(); return; }
+          // Only advance if boundary hasn't already moved us past this word
+          if (g > activeIndex) {
+            highlight(g);
+          }
+          fallbackState.nextGlobal = g + 1;
+          fallbackTimer = setTimeout(tick, fallbackState.msPerWord);
+        }
+        tick();
+      }
+
+      // ---------- SPEAK CHUNK ----------
+      function speakChunk(index) {
+        if (index >= chunkQueue.length) {
+          setTimeout(function () {
+            if (speaking) {
+              stopAll(false);
+              setStatus('Finished. Ready to speak again.', 'check-circle');
+            }
+          }, 400);
+          return;
+        }
+
+        const mySession = sessionId;
+        const chunk = chunkQueue[index];
+        const voice = getSelectedVoice();
+        const rate = parseFloat(rateInput.value);
+        const pitch = parseFloat(pitchInput.value);
+
+        chunkBoundaryFired = false;
+        lastBoundaryGlobal = chunk.startWordIdx - 1;
+
+        const utt = new SpeechSynthesisUtterance(chunk.text);
+        if (voice) {
+          utt.voice = voice;
+          utt.lang = voice.lang;
+        } else {
+          utt.lang = getLangForSpeech();
+        }
+        utt.rate = rate;
+        utt.pitch = pitch;
+        utt.volume = 1;
+
+        // Estimated ms per word for fallback
+        const msPerWord = Math.max(160, 430 / rate);
+
+        utt.onstart = function () {
+          if (mySession !== sessionId) return;
+          if (chunk.startWordIdx < wordSpans.length) {
+            highlight(chunk.startWordIdx);
+          }
+          // Start a fallback after short grace period in case boundary never comes
+          setTimeout(function () {
+            if (mySession !== sessionId || !speaking) return;
+            if (!chunkBoundaryFired) {
+              startFallbackFrom(chunk.startWordIdx + 1, msPerWord, mySession);
+            }
+          }, 500);
+        };
+
+        utt.onboundary = function (e) {
+          if (mySession !== sessionId) return;
+          if (e.name !== 'word') return;
+          chunkBoundaryFired = true;
+
+          // Map charIndex within chunk → global word index
+          const charIdx = e.charIndex;
+          const re = /\S+/g;
+          let m;
+          let localWordIdx = 0;
+          while ((m = re.exec(chunk.text)) !== null) {
+            if (m.index >= charIdx) break;
+            localWordIdx++;
+          }
+          if (localWordIdx >= chunk.wordCount) localWordIdx = chunk.wordCount - 1;
+          const globalIdx = chunk.startWordIdx + localWordIdx;
+
+          // CRITICAL: always trust boundary. Reset fallback to continue from THIS word + 1.
+          if (globalIdx > lastBoundaryGlobal && globalIdx < wordSpans.length) {
+            lastBoundaryGlobal = globalIdx;
+            highlight(globalIdx);
+            // Re-sync fallback to next word onwards
+            startFallbackFrom(globalIdx + 1, msPerWord, mySession);
+          }
+        };
+
+        utt.onend = function () {
+          if (mySession !== sessionId) return;
+          stopFallback();
+          chunkTimer = setTimeout(function () {
+            if (mySession !== sessionId) return;
+            if (speaking) speakChunk(index + 1);
+          }, 90);
+        };
+
+        utt.onerror = function (e) {
+          if (e.error === 'interrupted' || e.error === 'canceled') return;
+          if (mySession !== sessionId) return;
+          console.warn('Chunk error:', e.error);
+          stopFallback();
+          chunkTimer = setTimeout(function () {
+            if (mySession !== sessionId) return;
+            if (speaking) speakChunk(index + 1);
+          }, 100);
+        };
+
+        try {
+          synth.speak(utt);
+        } catch (err) {
+          console.error(err);
+          stopAll(false);
+          setStatus('Speech failed: ' + err.message, 'exclamation-circle');
+        }
+      }
+
+      // ---------- START ----------
+      function startSpeak() {
+        sessionId++;
+        if (synth.speaking || synth.paused) {
+          try { synth.cancel(); } catch (e) { }
+        }
+        clearAllTimers();
+        activeIndex = -1;
+        speaking = false;
+        lastBoundaryGlobal = -1;
+
+        const text = textInput.value;
+        const total = countWords(text);
+        if (total === 0) {
+          setStatus('No text. Please type something.', 'exclamation-circle');
+          return;
+        }
+
+        const targetLang = getLangForSpeech();
+        let voice = getSelectedVoice();
+        if (!voice || !voice.lang.toLowerCase().startsWith(targetLang.split('-')[0].toLowerCase())) {
+          const match = allVoices.find(function (v) { return v.lang.toLowerCase() === targetLang.toLowerCase(); })
+            || allVoices.find(function (v) { return v.lang.toLowerCase().startsWith(targetLang.split('-')[0].toLowerCase()); });
+          if (match) voice = match;
+        }
+        if (!voice) {
+          setStatus('No voice available for ' + targetLang + '.', 'exclamation-circle');
+          return;
+        }
+
+        buildCaption(text);
+        stage.classList.add('active');
+        wordSpans.forEach(function (sp) {
+          sp.classList.remove('active', 'spoken');
+          sp.classList.add('upcoming');
+        });
+
+        if (wordSpans.length > 0) {
+          requestAnimationFrame(function () { centerWord(0, true); });
+        }
+
+        // Smaller chunks (120 words) = more boundary events = better sync
+        chunkQueue = makeChunks(text, 120);
+
+        const mySession = sessionId;
+        speaking = true;
+        speakBtn.disabled = true;
+        stopBtn.disabled = false;
+        setStatus('Speaking (' + chunkQueue.length + ' chunk' + (chunkQueue.length > 1 ? 's' : '') + ')... record now!', 'volume-up');
+
+        setTimeout(function () {
+          if (mySession !== sessionId || !speaking) return;
+          speakChunk(0);
+        }, 220);
+      }
+
+      // ---------- INIT ----------
+      function init() {
+        if (synth.onvoiceschanged !== undefined) {
+          synth.onvoiceschanged = function () { loadVoices(); };
+        }
+        setTimeout(loadVoices, 200);
+        setTimeout(loadVoices, 800);
+        setTimeout(loadVoices, 1600);
+
+        textInput.addEventListener('input', updateCounter);
+        updateCounter();
+
+        langSel.addEventListener('change', function () {
+          populateVoices();
+          setStatus('Language: ' + getLangForSpeech(), 'check-circle');
+        });
+
+        rateInput.addEventListener('input', function () {
+          rateVal.textContent = parseFloat(rateInput.value).toFixed(2);
+        });
+        pitchInput.addEventListener('input', function () {
+          pitchVal.textContent = parseFloat(pitchInput.value).toFixed(1);
+        });
+
+        speakBtn.addEventListener('click', startSpeak);
+        stopBtn.addEventListener('click', function () { stopAll('Stopped.'); });
+        exitBtn.addEventListener('click', function () { stopAll('Stopped.'); });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && stage.classList.contains('active')) {
+            stopAll('Stopped.');
+          }
+        });
+
+        window.addEventListener('beforeunload', function () {
+          clearAllTimers();
+          try { if (synth.speaking) synth.cancel(); } catch (e) { }
+        });
+
+        window.addEventListener('resize', function () {
+          if (speaking && activeIndex >= 0) {
+            requestAnimationFrame(function () { centerWord(activeIndex, true); });
+          }
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+
+</html>
