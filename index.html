@@ -7,420 +7,477 @@
   <title>NeoSpeak · Synced Caption Studio</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', 'Inter', sans-serif;
-    }
+    /* ===== BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Inter', sans-serif;
+}
 
-    body {
-      background: radial-gradient(circle at 20% 30%, #0b1a2a, #03070e);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      color: #e3f0ff;
-    }
+body {
+  background: radial-gradient(circle at 20% 30%, #0b1a2a, #03070e);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #e3f0ff;
+}
 
-    /* Box radius 0 */
-    .app {
-      max-width: 1050px;
-      width: 100%;
-      background: rgba(2, 12, 24, 0.9);
-      border-radius: 0;
-      box-shadow: 0 0 10px rgba(0, 180, 255, 0.25);
-      padding: 28px 32px;
-      border: 1px solid rgba(0, 180, 255, 0.2);
-    }
+/* Box radius 0 */
+.app {
+  max-width: 1050px;
+  width: 100%;
+  background: rgba(2, 12, 24, 0.9);
+  border-radius: 0;
+  box-shadow: 0 0 8px rgba(0, 180, 255, 0.15);
+  padding: 28px 32px;
+  border: 1px solid rgba(0, 180, 255, 0.2);
+}
 
-    h1 {
-      font-size: 26px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 4px;
-      background: linear-gradient(135deg, #a6e0ff, #3f9eff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+h1 {
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  background: linear-gradient(135deg, #a6e0ff, #3f9eff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-    h1 i {
-      color: #3f9eff;
-    }
+h1 i { color: #3f9eff; }
 
-    .subhead {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #7a9fc7;
-      font-size: 13px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(0, 160, 255, 0.25);
-      padding-bottom: 12px;
-    }
+.subhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #7a9fc7;
+  font-size: 13px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(0, 160, 255, 0.25);
+  padding-bottom: 12px;
+}
 
-    .tag {
-      background: rgba(0, 120, 255, 0.15);
-      padding: 5px 14px;
-      border-radius: 30px;
-      border: 1px solid rgba(0, 180, 255, 0.5);
-      color: #99d0ff;
-      font-size: 12px;
-      box-shadow: 0 0 10px rgba(0, 150, 255, 0.2);
-    }
+.tag {
+  background: rgba(0, 120, 255, 0.15);
+  padding: 5px 14px;
+  border-radius: 30px;
+  border: 1px solid rgba(0, 180, 255, 0.5);
+  color: #99d0ff;
+  font-size: 12px;
+  box-shadow: 0 0 8px rgba(0, 150, 255, 0.15);
+}
 
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: #9bb9dd;
-      margin-bottom: 6px;
-      padding: 0 4px;
-    }
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #9bb9dd;
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
 
-    .counter {
-      background: rgba(0, 80, 150, 0.3);
-      padding: 3px 12px;
-      border-radius: 20px;
-      font-weight: 500;
-      box-shadow: 0 0 10px rgba(0, 120, 255, 0.15);
-    }
+.counter {
+  background: rgba(0, 80, 150, 0.3);
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+  box-shadow: 0 0 8px rgba(0, 120, 255, 0.1);
+}
 
-    #textInput {
-      width: 100%;
-      background: #05111f;
-      border: 1px solid #164466;
-      border-radius: 0;
-      padding: 14px 18px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: #e6f0ff;
-      resize: vertical;
-      min-height: 150px;
-      max-height: 280px;
-      outline: none;
-      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
-      font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', sans-serif;
-      white-space: pre-wrap;
-    }
+#textInput {
+  width: 100%;
+  background: #05111f;
+  border: 1px solid #164466;
+  border-radius: 0;
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e6f0ff;
+  resize: vertical;
+  min-height: 150px;
+  max-height: 280px;
+  outline: none;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
+  font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', sans-serif;
+  white-space: pre-wrap;
+}
 
-    #textInput:focus {
-      border-color: #2f8eff;
-      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 150, 255, 0.5);
-    }
+#textInput:focus {
+  border-color: #2f8eff;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 150, 255, 0.3);
+}
 
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 16px 0 20px;
-    }
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 16px 0 20px;
+}
 
-    .card {
-      background: rgba(4, 18, 34, 0.8);
-      border: 1px solid #1a405e;
-      border-radius: 0;
-      padding: 10px 14px;
-      box-shadow: 0 0 10px rgba(0, 80, 160, 0.15);
-    }
+.card {
+  background: rgba(4, 18, 34, 0.8);
+  border: 1px solid #1a405e;
+  border-radius: 0;
+  padding: 10px 14px;
+  box-shadow: 0 0 6px rgba(0, 80, 160, 0.1);
+}
 
-    .card label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #7eb0df;
-      margin-bottom: 6px;
-    }
+.card label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #7eb0df;
+  margin-bottom: 6px;
+}
 
-    .card label i {
-      color: #3f9eff;
-    }
+.card label i { color: #3f9eff; }
 
-    select,
-    input[type=range] {
-      width: 100%;
-      background: #0a1e30;
-      border: 1px solid #244f72;
-      border-radius: 30px;
-      padding: 7px 12px;
-      color: #d7ecff;
-      font-size: 13px;
-      outline: none;
-    }
+select,
+input[type=range] {
+  width: 100%;
+  background: #0a1e30;
+  border: 1px solid #244f72;
+  border-radius: 30px;
+  padding: 7px 12px;
+  color: #d7ecff;
+  font-size: 13px;
+  outline: none;
+}
 
-    input[type=range] {
-      height: 6px;
-      padding: 0;
-      background: #10324e;
-      box-shadow: 0 0 10px rgba(0, 120, 255, 0.2);
-    }
+input[type=range] {
+  height: 6px;
+  padding: 0;
+  background: #10324e;
+  box-shadow: 0 0 8px rgba(0, 120, 255, 0.15);
+}
 
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 16px;
-      height: 16px;
-      background: #3f9eff;
-      border-radius: 50%;
-      box-shadow: 0 0 10px #0077ff;
-      border: 2px solid #a0d0ff;
-      cursor: pointer;
-    }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #3f9eff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #0077ff;
+  border: 2px solid #a0d0ff;
+  cursor: pointer;
+}
 
-    .rv {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 11px;
-      color: #c0dbff;
-      background: #0a1e2f;
-      padding: 2px 7px;
-      border-radius: 20px;
-    }
+.rv {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  color: #c0dbff;
+  background: #0a1e2f;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
 
-    .actions {
-      display: flex;
-      gap: 12px;
-      margin: 16px 0 8px;
-    }
+.actions {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
 
-    .btn {
-      background: linear-gradient(145deg, #0b1b2f, #0b2035);
-      border: none;
-      border-radius: 36px;
-      /* 30-40 px */
-      padding: 13px 28px;
-      font-weight: 600;
-      font-size: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: #d0e7ff;
-      cursor: pointer;
-      transition: all 0.15s;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-      flex: 1;
-    }
+.btn {
+  background: linear-gradient(145deg, #0b1b2f, #0b2035);
+  border: none;
+  border-radius: 36px;
+  padding: 13px 28px;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #d0e7ff;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+  flex: 1;
+}
 
-    .btn-primary {
-      background: linear-gradient(145deg, #0e3a64, #083c6e);
-      border: 1px solid #2f8eff;
-      color: #fff;
-      box-shadow: 0 0 10px rgba(0, 100, 255, 0.5);
-    }
+.btn-primary {
+  background: linear-gradient(145deg, #0e3a64, #083c6e);
+  border: 1px solid #2f8eff;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(0, 100, 255, 0.3);
+}
 
-    .btn-primary:hover {
-      background: linear-gradient(145deg, #14508a, #0b4179);
-      box-shadow: 0 0 10px rgba(47, 142, 255, 0.8);
-    }
+.btn-primary:hover {
+  background: linear-gradient(145deg, #14508a, #0b4179);
+  box-shadow: 0 0 10px rgba(47, 142, 255, 0.6);
+}
 
-    .btn-secondary {
-      background: #0a1a2c;
-      border: 1px solid #29668f;
-    }
+.btn-secondary {
+  background: #0a1a2c;
+  border: 1px solid #29668f;
+}
 
-    .btn-secondary:hover {
-      background: #112b40;
-      border-color: #3f9eff;
-      box-shadow: 0 0 10px rgba(63, 158, 255, 0.5);
-    }
+.btn-secondary:hover {
+  background: #112b40;
+  border-color: #3f9eff;
+  box-shadow: 0 0 8px rgba(63, 158, 255, 0.4);
+}
 
-    .btn:disabled {
-      opacity: 0.35;
-      pointer-events: none;
-    }
+.btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
 
-    .status {
-      font-size: 13px;
-      margin-top: 14px;
-      padding: 10px 16px;
-      background: #061a28;
-      border-radius: 0;
-      border-left: 4px solid #3f9eff;
-      color: #aac9ef;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 0 10px rgba(0, 100, 255, 0.15);
-    }
+.status {
+  font-size: 13px;
+  margin-top: 14px;
+  padding: 10px 16px;
+  background: #061a28;
+  border-radius: 0;
+  border-left: 4px solid #3f9eff;
+  color: #aac9ef;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 0 6px rgba(0, 100, 255, 0.1);
+}
 
-    .hint {
-      font-size: 11px;
-      color: #6c8ba8;
-      margin-top: 10px;
-      text-align: right;
-    }
+.hint {
+  font-size: 11px;
+  color: #6c8ba8;
+  margin-top: 10px;
+  text-align: right;
+}
 
-    /* ========== 16:9 CAPTION STAGE ========== */
-    #stage {
-      position: fixed;
-      inset: 0;
-      background: #000;
-      z-index: 9999;
-      display: none;
-      justify-content: center;
-      align-items: center;
-    }
+/* ========== 16:9 CAPTION STAGE — ONLY YELLOW 40px GRID ========== */
+#stage {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
 
-    #stage.active {
-      display: flex;
-    }
+#stage.active { display: flex; }
 
-    #canvas {
-      position: relative;
-      width: min(100vw, calc(100vh * 16 / 9));
-      aspect-ratio: 16/9;
-      background:#000;
-      overflow: hidden;
-      box-shadow: 0 0 10px rgba(0, 100, 255, 0.2);
-    }
+/* ONLY yellow 40px grid, animated flow */
+#stage::before {
+  content: '';
+  position: absolute;
+  inset: -40px;
+  background:
+    linear-gradient(90deg, rgba(255, 220, 0, 0.24) 1px, transparent 1px),
+    linear-gradient(0deg,  rgba(255, 220, 0, 0.24) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px;
+  background-position: 0 0, 0 0;
+  pointer-events: none;
+  animation: gridFlow 18s linear infinite;
+  z-index: 0;
+}
 
-    #viewport {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
-    }
+/* Very soft yellow glow for depth, no blue */
+#stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+  z-index: 1;
+}
 
-    #content {
-      width: 88%;
-      text-align: left;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-      position: relative;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-      font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', sans-serif;
-      color: #7a9cc0;
-      font-size: 25px;
-      line-height: 1.8;
-      font-weight: 550;
-      letter-spacing: 0.1px;
-      padding: 6px 0;
-    }
+@keyframes gridFlow {
+  0%   { background-position: 0 0, 0 0; }
+  100% { background-position: 40px 40px, 40px 40px; }
+}
 
-    /* Word highlight — radius 0, minimal shadow */
-    .w {
-      display: inline;
-      font-size: 25px;
-      line-height: inherit;
-      font-weight: inherit;
-      color: #7a9cc0;
-      padding: 1px 3px;
-      margin: 0;
-      border-radius: 0;
-      transition: color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
-      font-family: inherit;
-      opacity: 1;
-    }
+#canvas {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16/9;
+  background: transparent;
+  overflow: hidden;
+  z-index: 10;
+}
 
-    .w.active {
-      color: #ffffff;
-      background: #0a84ff;
-      box-shadow: 0 0 10px rgba(10, 132, 255, 0.7);
-    }
+/* Inner yellow 40px grid on the canvas too */
+#canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:transparent;
+  pointer-events: none;
+  z-index: 0;
+}
 
-    .w.spoken {
-      color: #ffffff;
-      opacity: 1;
-    }
+#viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;  z-index: 5;
+}
 
-    .w.upcoming {
-      color: #7a9cc0;
-      opacity: 1;
-    }
+#content {
+  width: 88%;
+  text-align: left;
+  will-change: transform;
+  position: relative;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  font-family: 'Segoe UI', 'Nirmala UI', 'Mangal', sans-serif;
+  color: #7a9cc0;
+  font-size: 25px;
+  line-height: 1.8;
+  font-weight: 550;
+  letter-spacing: 0.1px;
+  padding: 6px 0;
+  z-index: 6;
+}
 
-    #topbar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 14px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
-      z-index: 10;
-    }
+.w {
+  display: inline;
+  font-size: 25px;
+  line-height: inherit;
+  font-weight: inherit;
+  color: #7a9cc0;
+  padding: 1px 3px;
+  margin: 0;
+  border-radius: 0;
+  font-family: inherit;
+  opacity: 1;
+}
 
-    .rec-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      color: #6bc0ff;
-      font-weight: 600;
-    }
+.w.active {
+  color: #ffffff;
+  background: #0a84ff;
+  box-shadow: 0 0 8px rgba(10, 132, 255, 0.6);
+}
 
-    .rec-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #ff3b3b;
-      box-shadow: 0 0 10px #ff3b3b;
-      animation: blink 1.2s infinite;
-    }
+.w.spoken { color: #ffffff; opacity: 1; }
+.w.upcoming { color: #7a9cc0; opacity: 1; }
 
-    @keyframes blink {
+#topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+  z-index: 20;
+}
 
-      0%,
-      100% {
-        opacity: 1;
-      }
+.rec-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #ffd700;
+  font-weight: 600;
+}
 
-      50% {
-        opacity: 0.15;
-      }
-    }
+.rec-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff3b3b;
+  box-shadow: 0 0 8px #ff3b3b;
+  animation: blink 1.2s infinite;
+}
 
-    #exitBtn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 80, 80, 0.4);
-      color: #ff8a8a;
-      padding: 6px 14px;
-      border-radius: 30px;
-      font-size: 12px;
-      cursor: pointer;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-      box-shadow: 0 0 10px rgba(255, 50, 50, 0.2);
-    }
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.15; }
+}
 
-    #exitBtn:hover {
-      background: rgba(255, 80, 80, 0.2);
-      color: #fff;
-    }
+#exitBtn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 80, 80, 0.4);
+  color: #ff8a8a;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  box-shadow: 0 0 6px rgba(255, 50, 50, 0.15);
+}
 
-    #bottombar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 12px 22px;
-      text-align: center;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
-      z-index: 10;
-      color: #3f6c94;
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
+#exitBtn:hover {
+  background: rgba(255, 80, 80, 0.2);
+  color: #fff;
+}
+
+#bottombar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 12px 22px;
+  text-align: center;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  z-index: 20;
+  color: #b89b00;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* Loader (half spinner) */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  backdrop-filter: blur(2px);
+  transition: opacity 0.3s;
+}
+
+.loader-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.half-spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(63, 158, 255, 0.15);
+  border-top: 6px solid #3f9eff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  box-shadow: 0 0 12px rgba(63, 158, 255, 0.3);
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 700px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .app { padding: 20px; }
+}
   </style>
 </head>
 
 <body>
+
+  
+  <!-- full screen loader (half spinner) -->
+  <div id="loaderOverlay" class="loader-overlay hidden">
+    <div class="half-spinner"></div>
+  </div>
 
   <div class="app">
     <h1><i class="fas fa-microphone-alt"></i> NeoSpeak</h1>
@@ -462,7 +519,7 @@
     </div>
 
     <div class="actions">
-      <button class="btn btn-primary" id="speakBtn" disabled><i class="fas fa-play"></i> Speak & Show Captions</button>
+      <button class="btn btn-primary" id="speakBtn" disabled><i class="fas fa-play"></i> Speak &amp; Show Captions</button>
       <button class="btn btn-secondary" id="stopBtn" disabled><i class="fas fa-stop"></i> Stop</button>
     </div>
 
@@ -471,7 +528,7 @@
       <span id="statusText">Ready. Text paste karein, phir Speak dabayein.</span>
     </div>
     <div class="hint">
-      <i class="fas fa-lightbulb"></i> Highlight ab har word pe sync rahega — chahe text kitna bhi lamba ho.
+      <i class="fas fa-lightbulb"></i> Word-level sync: highlight exactly matches speech. Grid animated for pro look.
     </div>
   </div>
 
@@ -484,6 +541,7 @@
       <div id="viewport">
         <div id="content"></div>
       </div>
+      <div id="bottombar">NEOSPEAK · LIVE CAPTION</div>
     </div>
   </div>
 
@@ -491,6 +549,7 @@
     (function () {
       'use strict';
 
+      // ---------- DOM ----------
       const textInput = document.getElementById('textInput');
       const counter = document.getElementById('counter');
       const langSel = document.getElementById('langSel');
@@ -507,6 +566,7 @@
       const viewport = document.getElementById('viewport');
       const content = document.getElementById('content');
       const exitBtn = document.getElementById('exitBtn');
+      const loaderOverlay = document.getElementById('loaderOverlay');
 
       const synth = window.speechSynthesis;
 
@@ -518,10 +578,14 @@
       let speaking = false;
       let sessionId = 0;
       let chunkQueue = [];
-      let fallbackTimer = null;
       let chunkTimer = null;
+      let fallbackTimer = null;
+      let fallbackState = null;
       let chunkBoundaryFired = false;
       let lastBoundaryGlobal = -1;
+
+      function showLoader() { loaderOverlay.classList.remove('hidden'); }
+      function hideLoader() { loaderOverlay.classList.add('hidden'); }
 
       // ---------- UTILS ----------
       function setStatus(msg, icon) {
@@ -551,6 +615,7 @@
       function loadVoices() {
         allVoices = synth.getVoices();
         populateVoices();
+        if (allVoices.length > 0) hideLoader();
       }
 
       function populateVoices() {
@@ -690,6 +755,7 @@
         sessionId++;
         speaking = false;
         clearAllTimers();
+        stopFallback();
         if (synth.speaking || synth.paused) {
           try { synth.cancel(); } catch (e) { }
         }
@@ -710,7 +776,7 @@
 
       // ---------- CHUNKING ----------
       function makeChunks(text, maxWordsPerChunk) {
-        maxWordsPerChunk = maxWordsPerChunk || 120;   // smaller chunks = better boundary accuracy
+        maxWordsPerChunk = maxWordsPerChunk || 80;
         const chunks = [];
         const re = /\S+/g;
         let m;
@@ -744,12 +810,7 @@
         return chunks;
       }
 
-      // ---------- FALLBACK (Re-syncable) ----------
-      // Fallback timer tracks its OWN local index, and can be RESET to any word on boundary event.
-      // This is the KEY FIX: when a boundary arrives, we cancel fallback, jump to the correct word,
-      // then restart fallback from the NEXT word. So fallback never drifts ahead or behind.
-      let fallbackState = null;
-
+      // ---------- FALLBACK (re-syncable) ----------
       function stopFallback() {
         if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
         fallbackState = null;
@@ -764,7 +825,7 @@
           if (!fallbackState) return;
           const g = fallbackState.nextGlobal;
           if (g >= wordSpans.length) { stopFallback(); return; }
-          // Only advance if boundary hasn't already moved us past this word
+          // Only advance if the boundary hasn't already moved us past this word.
           if (g > activeIndex) {
             highlight(g);
           }
@@ -806,21 +867,21 @@
         utt.pitch = pitch;
         utt.volume = 1;
 
-        // Estimated ms per word for fallback
-        const msPerWord = Math.max(160, 430 / rate);
+        // Estimated ms per word for fallback (corrected by boundaries)
+        const msPerWord = Math.max(160, 420 / rate);
 
         utt.onstart = function () {
           if (mySession !== sessionId) return;
           if (chunk.startWordIdx < wordSpans.length) {
             highlight(chunk.startWordIdx);
           }
-          // Start a fallback after short grace period in case boundary never comes
+          // Grace period for boundaries; if none fire, start fallback.
           setTimeout(function () {
             if (mySession !== sessionId || !speaking) return;
             if (!chunkBoundaryFired) {
               startFallbackFrom(chunk.startWordIdx + 1, msPerWord, mySession);
             }
-          }, 500);
+          }, 450);
         };
 
         utt.onboundary = function (e) {
@@ -828,7 +889,7 @@
           if (e.name !== 'word') return;
           chunkBoundaryFired = true;
 
-          // Map charIndex within chunk → global word index
+          // Map charIndex within chunk -> local word index
           const charIdx = e.charIndex;
           const re = /\S+/g;
           let m;
@@ -840,11 +901,10 @@
           if (localWordIdx >= chunk.wordCount) localWordIdx = chunk.wordCount - 1;
           const globalIdx = chunk.startWordIdx + localWordIdx;
 
-          // CRITICAL: always trust boundary. Reset fallback to continue from THIS word + 1.
+          // CRITICAL: trust the boundary. Reset fallback to continue from next word.
           if (globalIdx > lastBoundaryGlobal && globalIdx < wordSpans.length) {
             lastBoundaryGlobal = globalIdx;
             highlight(globalIdx);
-            // Re-sync fallback to next word onwards
             startFallbackFrom(globalIdx + 1, msPerWord, mySession);
           }
         };
@@ -852,6 +912,11 @@
         utt.onend = function () {
           if (mySession !== sessionId) return;
           stopFallback();
+          // Ensure the last word of the chunk is highlighted even if boundaries stopped early
+          const lastIdx = chunk.startWordIdx + chunk.wordCount - 1;
+          if (lastIdx >= 0 && lastIdx < wordSpans.length && lastIdx > activeIndex) {
+            highlight(lastIdx);
+          }
           chunkTimer = setTimeout(function () {
             if (mySession !== sessionId) return;
             if (speaking) speakChunk(index + 1);
@@ -885,6 +950,7 @@
           try { synth.cancel(); } catch (e) { }
         }
         clearAllTimers();
+        stopFallback();
         activeIndex = -1;
         speaking = false;
         lastBoundaryGlobal = -1;
@@ -919,8 +985,8 @@
           requestAnimationFrame(function () { centerWord(0, true); });
         }
 
-        // Smaller chunks (120 words) = more boundary events = better sync
-        chunkQueue = makeChunks(text, 120);
+        // Smaller chunks (80 words) = more boundary events = better sync
+        chunkQueue = makeChunks(text, 80);
 
         const mySession = sessionId;
         speaking = true;
@@ -936,12 +1002,15 @@
 
       // ---------- INIT ----------
       function init() {
+        showLoader();
         if (synth.onvoiceschanged !== undefined) {
           synth.onvoiceschanged = function () { loadVoices(); };
         }
         setTimeout(loadVoices, 200);
         setTimeout(loadVoices, 800);
         setTimeout(loadVoices, 1600);
+        // Failsafe: hide loader after 2.5s even if voices event never fires
+        setTimeout(hideLoader, 2500);
 
         textInput.addEventListener('input', updateCounter);
         updateCounter();
